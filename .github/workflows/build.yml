@@ -65,12 +65,6 @@ jobs:
             apt-packages: gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib python3-setuptools pipx
             use-pipx: true
 
-          - os: macos-latest
-            name: macOS
-            release-suffix: MACOS
-            cmake-args: -D32BLIT_DIR=$GITHUB_WORKSPACE/32blit-sdk -DCITSY_DIR=$GITHUB_WORKSPACE/citsy
-            brew-packages: sdl2 sdl2_image sdl2_net pipx
-
           - os: windows-latest
             name: Visual Studio
             release-suffix: WIN64
@@ -132,13 +126,6 @@ jobs:
           else
             pip3 install 32blit "bitstring<5"
           fi
-
-      - name: Install macOS deps
-        if: runner.os == 'macOS'
-        run: |
-          brew install ${{matrix.brew-packages}}
-          pipx install 32blit
-          pipx inject --force 32blit "bitstring<5"
 
       - name: Install Windows deps
         if: runner.os == 'Windows'
